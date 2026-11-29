@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15171c">
+<title>NEOTUNING GARAGE</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f2f2f0;--card:#fff;--ink:#16181d;--mut:#6a6f78;--line:#e2e2de;--dark:#15171c;--acc:#e4572e;--acc2:#fdebe5;
+  --ok:#2e7d4f;--okb:#e3f2e8;--warn:#9a6a00;--warnb:#fff3d6;--bad:#b3261e;--badb:#fbe5e3;--info:#1f5fa8;--infob:#e4eefb;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .brand{font-weight:800;letter-spacing:.02em}header .brand b{color:var(--acc)}
+header button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:15px;min-height:38px}
+main{padding:14px 14px 100px;max-width:900px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;background:none;border:0;padding:8px 2px 9px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+nav button span.i{font-size:20px;line-height:1}nav button.on{color:var(--acc);font-weight:700}
+.badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--acc);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;min-width:18px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.tap{cursor:pointer}.tap:active{background:#fafaf8}
+.row{display:flex;gap:12px;align-items:center}.grow{flex:1}.wrap{flex-wrap:wrap}
+.mut{color:var(--mut);font-size:14px}.sm{font-size:13px}.b{font-weight:700}
+.name{font-weight:700;font-size:16px}
+h2{font-size:20px;margin:4px 0 12px}h3{font-size:16px;margin:18px 0 8px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+textarea{min-height:96px;resize:vertical}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:700;background:var(--acc);color:#fff;margin-top:14px;text-align:center;text-decoration:none;min-height:46px;cursor:pointer}
+.btn.dark{background:var(--dark)}.btn.sec{background:#ecebe7;color:var(--ink)}.btn.ok{background:var(--ok)}.btn.bad{background:var(--badb);color:var(--bad)}
+.btn.inl{display:inline-block;width:auto;padding:9px 14px;margin:0;font-size:14px;min-height:40px}
+.btn:disabled{opacity:.5}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;white-space:nowrap}
+.st-yeni{background:var(--infob);color:var(--info)}.st-baxis,.st-qiymet{background:#efe9fb;color:#5b3aa6}
+.st-tesdiq_gozlenilir{background:var(--warnb);color:var(--warn)}.st-tesdiqlendi,.st-temirde{background:var(--acc2);color:#a33a17}
+.st-hazir{background:var(--okb);color:var(--ok)}.st-tehvil{background:#e9e9e9;color:#444}.st-legv{background:var(--badb);color:var(--bad)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.seg{display:flex;background:#e6e5e1;border-radius:12px;padding:4px;margin-bottom:12px;overflow-x:auto}
+.seg button{flex:1 0 auto;border:0;background:none;padding:9px 8px;border-radius:9px;font:inherit;font-size:14px;color:var(--mut);white-space:nowrap;cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.svc{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 10px;font:inherit;text-align:center;cursor:pointer}
+.svc .e{font-size:26px;display:block;margin-bottom:4px}.svc.on{border:2px solid var(--acc);background:var(--acc2)}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{flex:1;height:5px;border-radius:3px;background:#dcdbd6}.steps i.on{background:var(--acc)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.price{font-weight:800;white-space:nowrap}
+.pricebox{border:2px solid var(--warn);background:var(--warnb);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.pl{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.pl.tot{border-top:1px solid rgba(0,0,0,.12);margin-top:6px;padding-top:8px;font-size:18px;font-weight:800}
+.media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.media img,.media video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#ddd;display:block}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}.tl div{position:relative;padding:4px 0 10px}
+.tl div:before{content:"";position:absolute;left:-20px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}.tile .v{font-size:clamp(18px,5vw,24px);font-weight:800;white-space:nowrap}
+.tile.hi{background:var(--dark);color:#fff;border-color:var(--dark)}.tile.hi .mut{color:#b9bcc4}
+.bars{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:8px;border-bottom:1px solid var(--line)}
+.bars .c{flex:1;display:flex;gap:1px;align-items:flex-end;height:100%;position:relative}
+.bars .g{flex:1;background:var(--ok);border-radius:3px 3px 0 0;min-height:1px}.bars .x{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:1px}
+.blabels{display:flex;gap:3px;font-size:10px;color:var(--mut)}.blabels span{flex:1;text-align:center;overflow:hidden;white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.empty{text-align:center;color:var(--mut);padding:34px 10px}.empty .big{font-size:40px}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92%;text-align:center}
+.toast.show{opacity:1}
+.spin{display:flex;justify-content:center;padding:40px}.spin:after{content:"";width:28px;height:28px;border-radius:50%;border:3px solid #ddd;border-top-color:var(--acc);animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.hero{background:var(--dark);color:#fff;border-radius:18px;padding:22px 18px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero h2{font-size:26px;margin:0 0 4px;letter-spacing:.01em}.hero h2 b{color:var(--acc)}.hero p{margin:0;color:#c9ccd3}
+.hero svg{position:absolute;right:-18px;bottom:-16px;opacity:.18}
+.err{background:var(--badb);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.notif.unread{border-left:4px solid var(--acc)}
+.mb0{margin-bottom:0}.mt0{margin-top:0}
+.filelist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.filelist div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#ddd;font-size:12px;display:flex;align-items:center;justify-content:center}
+.filelist img,.filelist video{width:100%;height:100%;object-fit:cover}
+.filelist button{position:absolute;top:3px;right:3px;border:0;border-radius:50%;width:24px;height:24px;background:rgba(0,0,0,.6);color:#fff}
+.check{display:flex;gap:8px;align-items:center;font-weight:500}.check input{width:auto}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.grid2{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.spin:after{animation:none}}
+</style>
+</head>
+<body>
+<header><button id="back" hidden aria-label="Geri">←</button><h1 id="title"><span class="brand">NEOTUNING <b>GARAGE</b></span></h1><button id="hdrbtn" hidden></button></header>
+<main id="app"><div class="spin"></div></main>
+<nav id="nav" hidden></nav>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+{
+/* ===================== AYARLAR ===================== */
+const SUPABASE_URL = 'https://jnvonbotkfdxehibgmzb.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_G7fDXF6iwzo3eTnka5EIqw_FRDCSOkg';
+const EMAIL_DOMAIN = 'tel.neotuning-garage.app'; // telefon nömrəsi ilə giriş üçün daxili ünvan
+const BUCKET = 'order-media';
+
+const SERVICES = [
+  ['cilingar','Avto çilingər','🔧'],['rulavoy','Rulavoy təmiri','🛞'],['muherrik','Mühərrik təmiri','⚙️'],
+  ['asqi','Asqı sistemi','🔩'],['eylec','Əyləc sistemi','🛑'],['diaqnostika','Kompüter diaqnostikası','💻'],
+  ['yag','Yağ və filtr dəyişimi','🛢️'],['diger','Digər təmir işləri','🧰']];
+const STATUSES = [['yeni','Yeni sifariş'],['baxis','Baxış gözləyir'],['qiymet','Qiymət təyin edildi'],
+  ['tesdiq_gozlenilir','Müştəri təsdiqi gözlənilir'],['tesdiqlendi','Təsdiqləndi'],['temirde','Təmir prosesində'],
+  ['hazir','Hazırdır'],['tehvil','Təhvil verildi'],['legv','Ləğv edildi']];
+const BRANDS = ['Toyota','Mercedes-Benz','BMW','Hyundai','Kia','Lada (VAZ)','Chevrolet','Nissan','Lexus','Honda','Mitsubishi',
+  'Volkswagen','Opel','Ford','Audi','Land Rover','Porsche','Mazda','Subaru','Renault','Peugeot','Skoda','Chery','BYD','Haval',
+  'Geely','Changan','Jeep','Infiniti','GAZ','Digər'];
+const INCOME_CATS = ['Təmir xidməti','Ehtiyat hissəsi satışı','Diaqnostika','Digər gəlir'];
+const EXPENSE_CATS = ['Ehtiyat hissəsi alışı','İşçi ödənişi','Usta ödənişi','İcarə','Kommunal xərclər','Alət və avadanlıq','Borc ödənişi','Vergi','Digər xərc'];
+
+const svc = id => SERVICES.find(s=>s[0]===id) || [id,id,'🧰'];
+const stLabel = id => (STATUSES.find(s=>s[0]===id)||[id,id])[1];
+
+/* ===================== KÖMƏKÇİLƏR ===================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => (Math.round((+n||0)*100)/100).toLocaleString('az-AZ',{minimumFractionDigits:0,maximumFractionDigits:2}) + ' ₼';
+const neg = n => (+n>0?'−':'')+money(n);
+const num = v => { const n = parseFloat(String(v).replace(',','.')); return isNaN(n) ? null : n; };
+function toast(t, ms=2600){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),ms); }
+function iso(d){ const x=new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,10); }
+const today = () => iso(new Date());
+function fmtDate(s){ if(!s) return ''; const d=new Date(s.length===10? s+'T12:00:00' : s); return d.toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function fmtDT(s){ const d=new Date(s); return d.toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('az-AZ',{hour:'2-digit',minute:'2-digit'}); }
+function normPhone(p){ let d=String(p||'').replace(/\D/g,''); if(d.startsWith('00')) d=d.slice(2); if(d.length===10&&d[0]==='0') d='994'+d.slice(1); if(d.length===9) d='994'+d; return d; }
+const prettyPhone = d => d && d.length===12 ? '+'+d.slice(0,3)+' '+d.slice(3,5)+' '+d.slice(5,8)+' '+d.slice(8,10)+' '+d.slice(10) : (d||'');
+const statusChip = s => `<span class="st st-${esc(s)}">${esc(stLabel(s))}</span>`;
+function errMsg(e){
+  const m = (e && (e.message||e.error_description||e.msg)) || String(e);
+  if(/Invalid login credentials/i.test(m)) return 'Telefon və ya şifrə yanlışdır';
+  if(/already registered|already exists/i.test(m)) return 'Bu nömrə ilə artıq hesab var — Giriş edin';
+  if(/Password should be/i.test(m)) return 'Şifrə ən azı 6 simvol olmalıdır';
+  if(/Failed to fetch|NetworkError/i.test(m)) return 'İnternet bağlantısı yoxdur';
+  if(/row-level security|permission denied/i.test(m)) return 'Bu əməliyyat üçün icazəniz yoxdur';
+  return m;
+}
+async function q(p){ const {data,error} = await p; if(error) throw error; return data; }
+
+/* ===================== SUPABASE ===================== */
+let sb = null;
+try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:true,autoRefreshToken:true}}); } catch(e) {}
+
+const S = { user:null, profile:null, tab:null, stack:[], unread:0, ui:{} };
+const isStaff = () => S.profile && (S.profile.role==='mechanic'||S.profile.role==='admin');
+const isAdmin = () => S.profile && S.profile.role==='admin';
+
+/* ===================== NAVİQASİYA ===================== */
+const TABS_CUSTOMER = [['orders','Sifarişlərim','📋'],['new','Yeni sifariş','➕'],['notifs','Bildirişlər','🔔'],['profile','Profil','👤']];
+const TABS_STAFF = [['s_orders','Sifarişlər','📋'],['parts','Anbar','📦'],['finance','Maliyyə','📊'],['notifs','Bildirişlər','🔔'],['menu','Menyu','☰']];
+function tabs(){ if(!S.profile) return []; if(isStaff()) return TABS_STAFF.filter(t=>t[0]!=='finance'||isAdmin()); return TABS_CUSTOMER; }
+function drawNav(){
+  const n=$('#nav'); const t=tabs(); n.hidden=!t.length;
+  n.innerHTML=t.map(([id,l,i])=>`<button data-tab="${id}" class="${S.tab===id&&!S.stack.length?'on':''}"><span class="i">${i}</span>${l}${id==='notifs'&&S.unread?`<span class="badge">${S.unread>99?'99+':S.unread}</span>`:''}</button>`).join('');
+  n.querySelectorAll('button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+}
+function go(view, params={}){ S.stack.push({view,params}); render(); scrollTo(0,0); }
+function back(){ S.stack.pop(); render(); scrollTo(0,0); }
+function tab(t){ S.tab=t; S.stack=[]; render(); scrollTo(0,0); }
+$('#back').onclick=back;
+
+let renderSeq=0;
+async function render(){
+  const seq=++renderSeq;
+  drawNav();
+  const top=S.stack[S.stack.length-1];
+  $('#back').hidden=!top; $('#hdrbtn').hidden=true;
+  const name = top ? top.view : (S.profile ? S.tab : 'auth');
+  const v = VIEWS[name];
+  const slow = setTimeout(()=>{ if(seq===renderSeq) app.innerHTML='<div class="spin"></div>'; },150);
+  let r;
+  try { r = await v(top ? top.params : {}); }
+  catch(e){ console.error(e); r = {title:'Xəta', html:`<div class="err">${esc(errMsg(e))}</div><button class="btn sec" id="retry">Yenidən cəhd et</button>`, after(){ $('#retry').onclick=render; }}; }
+  clearTimeout(slow);
+  if(seq!==renderSeq) return;
+  $('#title').innerHTML = r.title ? esc(r.title) : '<span class="brand">NEOTUNING <b>GARAGE</b></span>';
+  app.innerHTML = r.html;
+  if(r.after) r.after();
+}
+function busy(btn, on, txt){ if(!btn) return; if(on){ btn.dataset.t=btn.textContent; btn.textContent=txt||'Gözləyin…'; btn.disabled=true; } else { btn.textContent=btn.dataset.t||btn.textContent; btn.disabled=false; } }
+async function act(btn, fn, okMsg){
+  busy(btn,true);
+  try { await fn(); if(okMsg) toast(okMsg); return true; }
+  catch(e){ console.error(e); toast(errMsg(e), 4000); busy(btn,false); return false; }
+}
+
+/* ===================== GİRİŞ / AUTH ===================== */
+async function loadProfile(){
+  for(let i=0;i<5;i++){
+    const p = await q(sb.from('profiles').select('*').eq('id',S.user.id).maybeSingle());
+    if(p){ S.profile=p; return; }
+    await new Promise(r=>setTimeout(r,600));
+  }
+  throw new Error('Profil tapılmadı');
+}
+async function onSignedIn(user){
+  S.user=user; await loadProfile();
+  S.tab = isStaff() ? 's_orders' : 'orders'; S.stack=[];
+  await refreshUnread(); subscribeRealtime(); render();
+}
+async function refreshUnread(){
+  try{ const {count} = await sb.from('notifications').select('id',{count:'exact',head:true}).eq('is_read',false); S.unread=count||0; drawNav(); }catch(e){}
+}
+let channel=null;
+function subscribeRealtime(){
+  try{
+    if(channel) sb.removeChannel(channel);
+    channel = sb.channel('n-'+S.user.id)
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+S.user.id}, p=>{
+        const n=p.new||{}; S.unread++; drawNav(); toast('🔔 '+(n.title||'Yeni bildiriş'),4000);
+        try{ navigator.vibrate && navigator.vibrate(200); }catch(e){}
+        try{ if('Notification' in window && Notification.permission==='granted' && document.hidden) new Notification(n.title||'NEOTUNING GARAGE',{body:n.body||'',icon:'icon.svg'}); }catch(e){}
+        const top=S.stack[S.stack.length-1];
+        if(!top && ['orders','s_orders','notifs'].includes(S.tab)) render();
+      }).subscribe();
+  }catch(e){}
+}
+
+const VIEWS = {};
+
+VIEWS.auth = async () => {
+  const mode = S.ui.authMode || 'login';
+  if(!sb || SUPABASE_URL.startsWith('__')) return {title:'', html:`<div class="err">Tətbiq hələ serverə qoşulmayıb (ayarlar boşdur).</div>`};
+  return {title:'', html:`
+    <div class="hero">
+      <h2>NEOTUNING <b>GARAGE</b></h2>
+      <p>Sumqayıt · avtomobil təmiri servisi</p>
+      <svg width="170" height="170" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+    </div>
+    <div class="seg"><button data-m="login" class="${mode==='login'?'on':''}">Giriş</button><button data-m="reg" class="${mode==='reg'?'on':''}">Qeydiyyat</button></div>
+    <form id="f" class="card" novalidate>
+      ${mode==='reg'?`<label for="fn">Ad və soyad</label><input id="fn" autocomplete="name" required>`:''}
+      <label for="ph">Telefon nömrəsi</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="050 123 45 67" required>
+      <label for="pw">Şifrə</label><input id="pw" type="password" autocomplete="${mode==='reg'?'new-password':'current-password'}" required>
+      ${mode==='reg'?`<label for="pw2">Şifrəni təkrarla</label><input id="pw2" type="password" autocomplete="new-password">`:''}
+      <button class="btn" id="go">${mode==='reg'?'Hesab yarat':'Daxil ol'}</button>
+      <div id="msg"></div>
+    </form>
+    <p class="mut sm" style="text-align:center">Şifrəni unutmusunuzsa, servislə əlaqə saxlayın.</p>`,
+  after(){
+    $$('[data-m]').forEach(b=>b.onclick=()=>{ S.ui.authMode=b.dataset.m; render(); });
+    $('#f').onsubmit = async e => {
+      e.preventDefault();
+      const msg=$('#msg'); msg.innerHTML='';
+      const phone=normPhone($('#ph').value), pw=$('#pw').value;
+      const fail=t=>{ msg.innerHTML=`<div class="err">${esc(t)}</div>`; };
+      if(phone.length!==12) return fail('Telefon nömrəsini düzgün yazın (məs. 050 123 45 67)');
+      if(pw.length<6) return fail('Şifrə ən azı 6 simvol olmalıdır');
+      const email=phone+'@'+EMAIL_DOMAIN, btn=$('#go');
+      busy(btn,true);
+      try{
+        let res;
+        if(mode==='reg'){
+          const fn=$('#fn').value.trim();
+          if(fn.length<3){ busy(btn,false); return fail('Ad və soyadı yazın'); }
+          if(pw!==$('#pw2').value){ busy(btn,false); return fail('Şifrələr eyni deyil'); }
+          res = await sb.auth.signUp({email,password:pw,options:{data:{full_name:fn,phone}}});
+          if(!res.error && !res.data.session) res = await sb.auth.signInWithPassword({email,password:pw});
+        } else res = await sb.auth.signInWithPassword({email,password:pw});
+        if(res.error) throw res.error;
+        await onSignedIn(res.data.user || res.data.session.user);
+      }catch(err){ busy(btn,false); fail(errMsg(err)); }
+    };
+  }};
+};
+
+/* ===================== MÜŞTƏRİ ===================== */
+VIEWS.orders = async () => {
+  const [orders, cars] = await Promise.all([
+    q(sb.from('orders').select('*').eq('customer_id',S.user.id).order('created_at',{ascending:false})),
+    q(sb.from('cars').select('*').eq('owner_id',S.user.id))]);
+  const car = id => cars.find(c=>c.id===id);
+  const waiting = orders.filter(o=>o.status==='tesdiq_gozlenilir');
+  return {title:'Sifarişlərim', html:`
+    <div class="hero" style="padding:16px 18px"><h2 style="font-size:20px">Salam, ${esc(S.profile.full_name.split(' ')[0])}!</h2><p>Nasazlığı yazın — usta baxıb qiymət göndərəcək.</p></div>
+    ${waiting.length?`<div class="pricebox tap" data-o="${waiting[0].id}"><b>Qiymət gəldi!</b> Sifariş #${waiting[0].id} — ${money(waiting[0].total_price)}. Baxıb təsdiqləyin →</div>`:''}
+    <button class="btn" id="newo">➕ Yeni təmir sifarişi</button>
+    <h3>Sifarişlər</h3>
+    ${orders.length? orders.map(o=>{ const c=car(o.car_id), s=svc(o.service); return `
+      <div class="card tap" data-o="${o.id}"><div class="row"><div style="font-size:28px">${s[2]}</div>
+        <div class="grow"><div class="name">${esc(s[1])}</div><div class="mut">#${o.id} · ${c?esc(c.brand+' '+c.model):''} · ${fmtDate(o.created_at)}</div></div>
+        <div style="text-align:right">${statusChip(o.status)}${o.total_price>0&&o.status!=='yeni'&&o.status!=='baxis'?`<div class="price" style="margin-top:4px">${money(o.total_price)}</div>`:''}</div></div></div>`; }).join('')
+      : `<div class="empty"><div class="big">🚗</div>Hələ sifarişiniz yoxdur.</div>`}`,
+  after(){ $('#newo').onclick=()=>tab('new'); $$('[data-o]').forEach(c=>c.onclick=()=>go('orderC',{id:+c.dataset.o})); }};
+};
+
+async function loadMedia(orderId){
+  const media = await q(sb.from('order_media').select('*').eq('order_id',orderId).order('id'));
+  if(!media.length) return [];
+  const signed = await q(sb.storage.from(BUCKET).createSignedUrls(media.map(m=>m.path), 3600));
+  return media.map(m=>({...m, url:(signed.find(s=>s.path===m.path)||{}).signedUrl}));
+}
+const mediaHtml = list => list.length ? `<div class="media">${list.map(m=> m.kind==='video'
+  ? `<video src="${esc(m.url)}" controls preload="metadata" playsinline></video>`
+  : `<a href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.url)}" alt="Nasazlıq şəkli" loading="lazy"></a>`).join('')}</div>` : '<div class="mut">Şəkil/video əlavə edilməyib</div>';
+const timelineHtml = ev => `<div class="tl">${ev.map(e=>`<div><b>${esc(stLabel(e.status))}</b><div class="mut sm">${fmtDT(e.created_at)}${e.note?' · '+esc(e.note):''}</div></div>`).join('')}</div>`;
+
+VIEWS.orderC = async ({id}) => {
+  const o = await q(sb.from('orders').select('*').eq('id',id).single());
+  const [car, events, media] = await Promise.all([
+    o.car_id ? q(sb.from('cars').select('*').eq('id',o.car_id).maybeSingle()) : null,
+    q(sb.from('order_events').select('*').eq('order_id',id).order('created_at')),
+    loadMedia(id)]);
+  const s=svc(o.service);
+  const showPrice = ['tesdiq_gozlenilir','tesdiqlendi','temirde','hazir','tehvil'].includes(o.status) || (o.status==='legv'&&o.labor_price!=null);
+  return {title:'Sifariş #'+o.id, html:`
+    <div class="card"><div class="row"><div style="font-size:30px">${s[2]}</div><div class="grow"><div class="name">${esc(s[1])}</div><div class="mut">${fmtDT(o.created_at)}</div></div>${statusChip(o.status)}</div></div>
+    ${o.status==='tesdiq_gozlenilir'?`
+    <div class="pricebox"><div class="b" style="margin-bottom:6px">Usta qiymət təyin etdi</div>
+      <div class="pl"><span>Usta işi</span><span class="price">${money(o.labor_price)}</span></div>
+      <div class="pl"><span>Ehtiyat hissələri</span><span class="price">${money(o.parts_price)}</span></div>
+      <div class="pl tot"><span>Cəmi</span><span>${money(o.total_price)}</span></div>
+      ${o.price_note?`<p style="margin:10px 0 0">${esc(o.price_note)}</p>`:''}
+      <div class="row" style="margin-top:12px;gap:8px"><button class="btn ok mt0" id="acc">✔ Qəbul edirəm</button><button class="btn bad mt0" id="rej">✖ Rədd edirəm</button></div>
+    </div>`: showPrice ? `<div class="card"><div class="pl"><span>Usta işi</span><span class="price">${money(o.labor_price)}</span></div><div class="pl"><span>Ehtiyat hissələri</span><span class="price">${money(o.parts_price)}</span></div><div class="pl tot"><span>Cəmi</span><span>${money(o.total_price)}</span></div>${o.price_note?`<p class="mut" style="margin:8px 0 0">${esc(o.price_note)}</p>`:''}</div>`:''}
+    <div class="card"><dl class="kv mb0 mt0">
+      <dt>Avtomobil</dt><dd>${car?esc(car.brand+' '+car.model+(car.year?' ('+car.year+')':'')):'—'}</dd>
+      <dt>Nişan</dt><dd>${car?esc(car.plate):'—'}</dd>
+      <dt>Nasazlıq</dt><dd style="font-weight:400">${esc(o.description)||'—'}</dd></dl></div>
+    <h3>Şəkil və videolar</h3><div class="card">${mediaHtml(media)}</div>
+    <h3>Status tarixçəsi</h3><div class="card">${timelineHtml(events)}</div>
+    ${['yeni','baxis','qiymet'].includes(o.status)?`<button class="btn bad" id="cancel">Sifarişi ləğv et</button>`:''}`,
+  after(){
+    const ans = async (btn, accept) => { if(await act(btn, ()=>q(sb.rpc('respond_to_quote',{p_order:o.id,p_accept:accept})), accept?'Təsdiqləndi — usta işə başlayacaq ✔':'Qiymət rədd edildi')) render(); };
+    if($('#acc')) $('#acc').onclick=e=>ans(e.currentTarget,true);
+    if($('#rej')) $('#rej').onclick=e=>{ const b=e.currentTarget; if(!b.dataset.sure){ b.dataset.sure=1; b.textContent='Əminsiniz? Yenə basın'; return; } ans(b,false); };
+    if($('#cancel')) $('#cancel').onclick=async e=>{ const b=e.currentTarget; if(!b.dataset.sure){ b.dataset.sure=1; b.textContent='Əminsiniz? Yenə basın'; return; } if(await act(b,()=>q(sb.rpc('cancel_my_order',{p_order:o.id})),'Sifariş ləğv edildi')) render(); };
+  }};
+};
+
+/* --- Yeni sifariş (3 addım) --- */
+VIEWS.new = async () => {
+  const W = S.ui.wiz = S.ui.wiz || {step:1, files:[]};
+  const cars = await q(sb.from('cars').select('*').eq('owner_id',S.user.id).order('id'));
+  if(W.carId===undefined) W.carId = cars.length ? cars[cars.length-1].id : 'new';
+  const steps = `<div class="steps">${[1,2,3].map(i=>`<i class="${i<=W.step?'on':''}"></i>`).join('')}</div>`;
+  if(W.step===1) return {title:'Yeni sifariş · 1/3', html:`${steps}<h2>Avtomobil</h2>
+    ${cars.map(c=>`<label class="card check tap" style="margin:0 0 8px"><input type="radio" name="car" value="${c.id}" ${W.carId===c.id?'checked':''}><span><b>${esc(c.brand+' '+c.model)}</b> <span class="mut">${c.year||''} · ${esc(c.plate)}</span></span></label>`).join('')}
+    ${cars.length?`<label class="card check tap" style="margin:0 0 8px"><input type="radio" name="car" value="new" ${W.carId==='new'?'checked':''}><b>+ Başqa avtomobil</b></label>`:''}
+    <div id="newcar" ${W.carId!=='new'?'hidden':''}>
+      <label for="br">Marka</label><select id="br"><option value="">Seçin…</option>${BRANDS.map(b=>`<option ${W.brand===b?'selected':''}>${b}</option>`).join('')}</select>
+      <label for="md">Model</label><input id="md" value="${esc(W.model||'')}" placeholder="məs. Camry, E-Class, Prius">
+      <div class="row"><div class="grow"><label for="yr">İstehsal ili</label><input id="yr" type="number" inputmode="numeric" min="1950" max="2100" value="${esc(W.year||'')}" placeholder="2015"></div>
+      <div class="grow"><label for="pl">Qeydiyyat nişanı</label><input id="pl" value="${esc(W.plate||'')}" placeholder="10-AB-123" style="text-transform:uppercase"></div></div>
+    </div>
+    <button class="btn" id="next">Davam et →</button>`,
+  after(){
+    $$('[name=car]').forEach(r=>r.onchange=()=>{ W.carId = r.value==='new'?'new':+r.value; $('#newcar').hidden = W.carId!=='new'; });
+    $('#next').onclick=async e=>{
+      if(W.carId==='new'){
+        W.brand=$('#br').value; W.model=$('#md').value.trim(); W.year=$('#yr').value; W.plate=$('#pl').value.trim().toUpperCase();
+        if(!W.brand||!W.model) return toast('Marka və modeli yazın');
+        const y=+W.year; if(!y||y<1950||y>new Date().getFullYear()+1) return toast('İstehsal ilini düzgün yazın');
+        if(W.plate.length<4) return toast('Qeydiyyat nişanını yazın');
+        const ok = await act(e.currentTarget, async()=>{ const c=await q(sb.from('cars').insert({owner_id:S.user.id,brand:W.brand,model:W.model,year:y,plate:W.plate}).select().single()); W.carId=c.id; });
+        if(!ok) return;
+      }
+      W.step=2; render(); scrollTo(0,0);
+    };
+  }};
+  if(W.step===2) return {title:'Yeni sifariş · 2/3', html:`${steps}<h2>Hansı xidmət lazımdır?</h2>
+    <div class="grid2">${SERVICES.map(s=>`<button class="svc ${W.service===s[0]?'on':''}" data-s="${s[0]}"><span class="e">${s[2]}</span>${s[1]}</button>`).join('')}</div>
+    <div class="row" style="gap:8px"><button class="btn sec" id="prev">← Geri</button><button class="btn" id="next">Davam et →</button></div>`,
+  after(){
+    $$('[data-s]').forEach(b=>b.onclick=()=>{ W.service=b.dataset.s; $$('[data-s]').forEach(x=>x.classList.toggle('on',x===b)); });
+    $('#prev').onclick=()=>{ W.step=1; render(); };
+    $('#next').onclick=()=>{ if(!W.service) return toast('Xidmət seçin'); W.step=3; render(); scrollTo(0,0); };
+  }};
+  return {title:'Yeni sifariş · 3/3', html:`${steps}<h2>Nasazlığı təsvir edin</h2>
+    <label for="ds">Nə baş verir?</label><textarea id="ds" placeholder="məs. Sürət artanda ön tərəfdən uğultu səsi gəlir">${esc(W.desc||'')}</textarea>
+    <label>Şəkil və video (istəyə görə)</label>
+    <input type="file" id="fl" accept="image/*,video/*" multiple>
+    <div class="filelist" id="fls"></div>
+    <p class="mut sm">Video maksimum 50 MB. Qiyməti usta baxdıqdan sonra təyin edəcək.</p>
+    <div class="row" style="gap:8px"><button class="btn sec" id="prev">← Geri</button><button class="btn" id="send">Sifarişi göndər</button></div>
+    <div id="prog" class="mut sm"></div>`,
+  after(){
+    const drawFiles=()=>{ $('#fls').innerHTML=W.files.map((f,i)=>`<div>${f.type.startsWith('image')?`<img src="${f._u}" alt="">`:`<video src="${f._u}" muted></video>`}<button data-rm="${i}" aria-label="Sil">×</button></div>`).join('');
+      $$('[data-rm]').forEach(b=>b.onclick=()=>{ W.files.splice(+b.dataset.rm,1); drawFiles(); }); };
+    drawFiles();
+    $('#ds').oninput=e=>W.desc=e.target.value;
+    $('#fl').onchange=e=>{ for(const f of e.target.files){ if(f.size>50*1024*1024){ toast(f.name+' 50 MB-dan böyükdür'); continue; } if(W.files.length>=10){ toast('Ən çox 10 fayl'); break; } f._u=URL.createObjectURL(f); W.files.push(f); } e.target.value=''; drawFiles(); };
+    $('#prev').onclick=()=>{ W.step=2; render(); };
+    $('#send').onclick=async e=>{
+      W.desc=$('#ds').value.trim();
+      if(W.desc.length<5) return toast('Nasazlığı bir neçə sözlə yazın');
+      const btn=e.currentTarget; busy(btn,true,'Göndərilir…');
+      try{
+        const o = await q(sb.from('orders').insert({customer_id:S.user.id,car_id:W.carId,service:W.service,description:W.desc}).select().single());
+        let i=0, failed=0;
+        for(const f of W.files){
+          i++; $('#prog').textContent=`Fayl yüklənir ${i}/${W.files.length}…`;
+          try{
+            const blob = await shrinkImage(f);
+            const ext=(f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'bin';
+            const path=`${S.user.id}/${o.id}/${Date.now()}-${i}.${blob===f?ext:'jpg'}`;
+            await q(sb.storage.from(BUCKET).upload(path, blob, {contentType:blob.type||f.type, upsert:false}));
+            await q(sb.from('order_media').insert({order_id:o.id,path,kind:f.type.startsWith('video')?'video':'image'}));
+          }catch(err){ console.error(err); failed++; }
+        }
+        S.ui.wiz=null;
+        toast(failed?`Sifariş göndərildi, amma ${failed} fayl yüklənmədi`:'Sifariş göndərildi ✔ Usta tezliklə baxacaq',4000);
+        S.tab='orders'; S.stack=[{view:'orderC',params:{id:o.id}}]; render();
+      }catch(err){ busy(btn,false); $('#prog').textContent=''; toast(errMsg(err),4000); }
+    };
+  }};
+};
+async function shrinkImage(f){
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size<600*1024) return f;
+  try{
+    const img = await createImageBitmap(f); const k=Math.min(1,1600/Math.max(img.width,img.height));
+    const c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const b = await new Promise(r=>c.toBlob(r,'image/jpeg',0.82));
+    return b && b.size<f.size ? b : f;
+  }catch(e){ return f; }
+}
+
+VIEWS.profile = async () => {
+  const cars = await q(sb.from('cars').select('*').eq('owner_id',S.user.id).order('id'));
+  return {title:'Profil', html:`
+    <form class="card" id="pf"><label for="fn" class="mt0">Ad və soyad</label><input id="fn" value="${esc(S.profile.full_name)}">
+      <label>Telefon</label><input value="${esc(prettyPhone(S.profile.phone))}" disabled>
+      <button class="btn dark" id="sv">Yadda saxla</button></form>
+    <h3>Avtomobillərim</h3>
+    ${cars.length?cars.map(c=>`<div class="card row"><div class="grow"><b>${esc(c.brand+' '+c.model)}</b><div class="mut">${c.year||''} · ${esc(c.plate)}</div></div><button class="btn bad inl" data-dc="${c.id}">Sil</button></div>`).join(''):'<div class="mut">Avtomobil yoxdur — yeni sifarişdə əlavə olunur.</div>'}
+    ${'Notification' in window && Notification.permission==='default'?`<button class="btn sec" id="np">🔔 Telefon bildirişlərinə icazə ver</button>`:''}
+    <button class="btn bad" id="out">Çıxış</button>`,
+  after: profileAfter};
+};
+function profileAfter(){
+  if($('#pf')) $('#pf').onsubmit=async e=>{ e.preventDefault(); const fn=$('#fn').value.trim(); if(fn.length<3) return toast('Adı yazın');
+    if(await act($('#sv'),()=>q(sb.from('profiles').update({full_name:fn}).eq('id',S.user.id)),'Yadda saxlanıldı ✔')){ S.profile.full_name=fn; render(); } };
+  $$('[data-dc]').forEach(b=>b.onclick=async()=>{ if(!b.dataset.sure){ b.dataset.sure=1; b.textContent='Əminsiniz?'; return; } if(await act(b,()=>q(sb.from('cars').delete().eq('id',+b.dataset.dc)),'Silindi')) render(); });
+  if($('#np')) $('#np').onclick=async()=>{ try{ await Notification.requestPermission(); }catch(e){} render(); };
+  $('#out').onclick=async()=>{ try{ if(channel) sb.removeChannel(channel); await sb.auth.signOut(); }catch(e){} S.user=null; S.profile=null; S.stack=[]; S.ui={}; drawNav(); render(); };
+}
+
+VIEWS.notifs = async () => {
+  const list = await q(sb.from('notifications').select('*').eq('user_id',S.user.id).order('created_at',{ascending:false}).limit(100));
+  const unreadIds = list.filter(n=>!n.is_read).map(n=>n.id);
+  if(unreadIds.length){ sb.from('notifications').update({is_read:true}).in('id',unreadIds).then(()=>{ S.unread=0; drawNav(); }); }
+  return {title:'Bildirişlər', html: list.length ? list.map(n=>`
+    <div class="card tap notif ${n.is_read?'':'unread'}" ${n.order_id?`data-o="${n.order_id}"`:''}><div class="b">${esc(n.title)}</div>${n.body?`<div class="mut">${esc(n.body)}</div>`:''}<div class="mut sm">${fmtDT(n.created_at)}</div></div>`).join('')
+    : '<div class="empty"><div class="big">🔔</div>Bildiriş yoxdur</div>',
+  after(){ $$('[data-o]').forEach(c=>c.onclick=()=>go(isStaff()?'orderS':'orderC',{id:+c.dataset.o})); }};
+};
+
+/* ===================== USTA / ADMİN ===================== */
+VIEWS.s_orders = async () => {
+  const f = S.ui.of || 'aktiv'; const qtxt=(S.ui.oq||'').toLowerCase().trim();
+  const [orders, profiles, cars] = await Promise.all([
+    q(sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500)),
+    q(sb.from('profiles').select('id,full_name,phone')), q(sb.from('cars').select('*'))]);
+  const P=id=>profiles.find(p=>p.id===id)||{full_name:'?',phone:''}, C=id=>cars.find(c=>c.id===id);
+  const active=['yeni','baxis','qiymet','tesdiq_gozlenilir','tesdiqlendi','temirde','hazir'];
+  const cnt = s => orders.filter(o=>o.status===s).length;
+  let list = f==='aktiv' ? orders.filter(o=>active.includes(o.status)) : f==='hamisi' ? orders : orders.filter(o=>o.status===f);
+  if(qtxt) list = list.filter(o=>{ const p=P(o.customer_id), c=C(o.car_id)||{}; return ('#'+o.id+' '+p.full_name+' '+p.phone+' '+(c.brand||'')+' '+(c.model||'')+' '+(c.plate||'')).toLowerCase().includes(qtxt.replace(/\s/g,'')) || ('#'+o.id+' '+p.full_name+' '+(c.brand||'')+' '+(c.model||'')+' '+(c.plate||'')).toLowerCase().includes(qtxt); });
+  const todayN = orders.filter(o=>iso(o.created_at)===today()).length;
+  return {title:'Sifarişlər', html:`
+    <div class="tiles"><div class="tile hi"><div class="mut">Yeni</div><div class="v">${cnt('yeni')}</div></div>
+      <div class="tile"><div class="mut">Təsdiq gözləyir</div><div class="v">${cnt('tesdiq_gozlenilir')}</div></div>
+      <div class="tile"><div class="mut">Təmirdə</div><div class="v">${cnt('tesdiqlendi')+cnt('temirde')}</div></div>
+      <div class="tile"><div class="mut">Bu gün daxil olan</div><div class="v">${todayN}</div></div></div>
+    <input id="oq" placeholder="🔎 Ad, telefon, nişan və ya #nömrə" value="${esc(S.ui.oq||'')}" style="margin-bottom:10px">
+    <div class="chips"><button class="chip ${f==='aktiv'?'on':''}" data-f="aktiv">Aktiv</button>${STATUSES.map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-f="${k}">${l} (${cnt(k)})</button>`).join('')}<button class="chip ${f==='hamisi'?'on':''}" data-f="hamisi">Hamısı</button></div>
+    ${list.length? list.map(o=>{ const p=P(o.customer_id), c=C(o.car_id), s=svc(o.service); return `
+      <div class="card tap" data-o="${o.id}"><div class="row wrap"><div class="grow"><div class="name">#${o.id} · ${esc(p.full_name)}</div>
+        <div class="mut">${s[2]} ${esc(s[1])} · ${c?esc(c.brand+' '+c.model+' · '+c.plate):''}</div><div class="mut sm">${fmtDT(o.created_at)}</div></div>
+        <div style="text-align:right">${statusChip(o.status)}${o.labor_price!=null?`<div class="price" style="margin-top:4px">${money(o.total_price)}</div>`:''}</div></div></div>`; }).join('')
+      : '<div class="empty"><div class="big">📭</div>Sifariş yoxdur</div>'}`,
+  after(){
+    $$('[data-f]').forEach(b=>b.onclick=()=>{ S.ui.of=b.dataset.f; render(); });
+    const i=$('#oq'); let t; i.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>{ S.ui.oq=i.value; const pos=i.selectionStart; render().then(()=>{ const n=$('#oq'); if(n){ n.focus(); n.setSelectionRange(pos,pos);} }); },250); };
+    $$('[data-o]').forEach(c=>c.onclick=()=>go('orderS',{id:+c.dataset.o}));
+  }};
+};
+
+VIEWS.orderS = async ({id}) => {
+  const o = await q(sb.from('orders').select('*').eq('id',id).single());
+  const [cust, car, events, media, sales, parts, bal] = await Promise.all([
+    q(sb.from('profiles').select('*').eq('id',o.customer_id).maybeSingle()),
+    o.car_id ? q(sb.from('cars').select('*').eq('id',o.car_id).maybeSingle()) : null,
+    q(sb.from('order_events').select('*').eq('order_id',id).order('created_at')),
+    loadMedia(id),
+    q(sb.from('part_sales').select('*').eq('order_id',id).order('id')),
+    q(sb.from('parts').select('*').order('name')),
+    isAdmin() ? q(sb.from('order_balances').select('*').eq('order_id',id).maybeSingle()) : null]);
+  const s=svc(o.service), ph=(cust&&cust.phone)||'';
+  const PN=pid=>(parts.find(p=>p.id===pid)||{name:'?'}).name;
+  const next = {yeni:['baxis','Baxışa götür'],tesdiqlendi:['temirde','Təmirə başla'],temirde:['hazir','Hazırdır'],hazir:['tehvil','Təhvil verildi']}[o.status];
+  const canPrice = ['yeni','baxis','qiymet','tesdiq_gozlenilir'].includes(o.status);
+  const debt = bal ? Math.max(0,(+bal.total_price)-(+bal.paid)) : 0;
+  return {title:'Sifariş #'+o.id, html:`
+    <div class="card"><div class="row"><div style="font-size:30px">${s[2]}</div><div class="grow"><div class="name">${esc(s[1])}</div><div class="mut">${fmtDT(o.created_at)}</div></div>${statusChip(o.status)}</div>
+      ${next?`<button class="btn dark" id="nx" data-s="${next[0]}">${next[1]} →</button>`:''}</div>
+    <h3>Müştəri</h3>
+    <div class="card"><div class="name">${esc(cust?cust.full_name:'?')}</div><div class="mut">${esc(prettyPhone(ph))}</div>
+      <div class="row" style="gap:8px;margin-top:10px"><a class="btn sec inl" href="tel:+${esc(ph)}">📞 Zəng</a><a class="btn sec inl" href="https://wa.me/${esc(ph)}?text=${encodeURIComponent('Salam, NEOTUNING GARAGE. Sifariş #'+o.id+' barədə yazırıq.')}" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>
+    <div class="card"><dl class="kv mb0 mt0">
+      <dt>Avtomobil</dt><dd>${car?esc(car.brand+' '+car.model):'—'}</dd><dt>İl</dt><dd>${car&&car.year?car.year:'—'}</dd>
+      <dt>Nişan</dt><dd>${car?esc(car.plate):'—'}</dd><dt>Nasazlıq</dt><dd style="font-weight:400">${esc(o.description)||'—'}</dd></dl></div>
+    <h3>Şəkil və videolar</h3><div class="card">${mediaHtml(media)}</div>
+
+    <h3>Qiymət</h3>
+    <div class="card">
+      ${o.status==='tesdiq_gozlenilir'?'<div class="pricebox" style="padding:10px;margin-bottom:6px">Qiymət müştəriyə göndərilib — təsdiq gözlənilir.</div>':''}
+      <div class="row"><div class="grow"><label class="mt0" for="lp">Usta işi (₼)</label><input id="lp" inputmode="decimal" value="${o.labor_price??''}" ${canPrice?'':'disabled'}></div>
+      <div class="grow"><label class="mt0" for="pp">Ehtiyat hissələri (₼)</label><input id="pp" inputmode="decimal" value="${o.parts_price??''}" ${canPrice?'':'disabled'}></div></div>
+      <label for="pn">Müştəri üçün izah</label><textarea id="pn" placeholder="Nə ediləcək, hansı hissələr dəyişəcək" ${canPrice?'':'disabled'}>${esc(o.price_note||'')}</textarea>
+      <div class="pl tot"><span>Cəmi</span><span id="tot">${money(o.total_price)}</span></div>
+      ${canPrice?`<div class="row" style="gap:8px"><button class="btn sec" id="psave">Qaralama saxla</button><button class="btn" id="psend">Müştəriyə göndər</button></div>`:''}
+    </div>
+
+    <h3>Anbardan istifadə olunan hissələr</h3>
+    <div class="card">
+      ${sales.length?`<table><tr><th>Hissə</th><th class="n">Say</th><th class="n">Məbləğ</th></tr>${sales.map(x=>`<tr><td>${esc(PN(x.part_id))}</td><td class="n">${x.qty}</td><td class="n">${money(x.qty*x.unit_sell)}</td></tr>`).join('')}</table>`:'<div class="mut">Yoxdur</div>'}
+      <div class="row" style="margin-top:10px;gap:8px"><select id="spart" class="grow"><option value="">Hissə seçin…</option>${parts.filter(p=>p.quantity>0).map(p=>`<option value="${p.id}">${esc(p.name)} — ${money(p.sell_price)} (qalıq ${p.quantity})</option>`).join('')}</select>
+      <input id="sqty" type="number" min="1" value="1" style="width:74px"></div>
+      <label class="check"><input type="checkbox" id="saddp" checked ${canPrice?'':'disabled'}> Hissə qiymətinə əlavə et</label>
+      <button class="btn sec" id="sadd">+ Hissəni sifarişə yaz (anbardan çıxır)</button>
+    </div>
+
+    ${isAdmin()?`<h3>Ödəniş</h3><div class="card"><div class="pl"><span>Cəmi</span><b>${money(o.total_price)}</b></div><div class="pl"><span>Ödənilib</span><b>${money(bal?bal.paid:0)}</b></div><div class="pl tot"><span>Qalıq borc</span><span style="color:${debt>0?'var(--bad)':'var(--ok)'}">${money(debt)}</span></div>
+      <div class="row" style="gap:8px;margin-top:8px"><input id="pay" inputmode="decimal" placeholder="Məbləğ" value="${debt>0?debt:''}"><button class="btn ok inl" id="paybtn">Ödəniş qəbul et</button></div></div>`:''}
+
+    <h3>Status</h3>
+    <div class="card"><div class="row" style="gap:8px"><select id="stsel" class="grow">${STATUSES.map(([k,l])=>`<option value="${k}" ${o.status===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn dark inl" id="stbtn">Dəyiş</button></div>
+      <input id="streason" placeholder="Qeyd / ləğv səbəbi (istəyə görə)" style="margin-top:8px"></div>
+    <h3>Tarixçə</h3><div class="card">${timelineHtml(events)}</div>`,
+  after(){
+    const upd = (btn, patch, msg) => act(btn, ()=>q(sb.from('orders').update(patch).eq('id',o.id)), msg).then(ok=>ok&&render());
+    if($('#nx')) $('#nx').onclick=e=>upd(e.currentTarget,{status:e.currentTarget.dataset.s},'Status yeniləndi ✔');
+    const recalc=()=>{ $('#tot').textContent=money((num($('#lp').value)||0)+(num($('#pp').value)||0)); };
+    if(canPrice){ $('#lp').oninput=recalc; $('#pp').oninput=recalc; }
+    const priceData=()=>{ const lp=num($('#lp').value), pp=num($('#pp').value)||0; if(lp===null||lp<0||pp<0){ toast('Usta işinin qiymətini yazın'); return null; } return {labor_price:lp,parts_price:pp,price_note:$('#pn').value.trim()}; };
+    if($('#psave')) $('#psave').onclick=e=>{ const d=priceData(); if(!d) return; upd(e.currentTarget,{...d,status:o.status==='tesdiq_gozlenilir'?o.status:'qiymet'},'Yadda saxlanıldı'); };
+    if($('#psend')) $('#psend').onclick=e=>{ const d=priceData(); if(!d) return; if(!(d.labor_price+d.parts_price>0)) return toast('Qiymət 0 ola bilməz');
+      upd(e.currentTarget,{...d,status:'tesdiq_gozlenilir'},'Qiymət müştəriyə göndərildi ✔'); };
+    $('#sadd').onclick=async e=>{
+      const pid=+$('#spart').value, qty=parseInt($('#sqty').value)||0; if(!pid||qty<1) return toast('Hissə və say seçin');
+      const p=parts.find(x=>x.id===pid);
+      const ok = await act(e.currentTarget, async()=>{
+        await q(sb.from('part_sales').insert({part_id:pid,order_id:o.id,qty,unit_sell:p.sell_price,sold_at:today()}));
+        if($('#saddp').checked && canPrice){ const np=(+o.parts_price||0)+qty*(+p.sell_price); await q(sb.from('orders').update({parts_price:np}).eq('id',o.id)); }
+      }, 'Hissə yazıldı, anbardan çıxdı ✔');
+      if(ok) render();
+    };
+    if($('#paybtn')) $('#paybtn').onclick=async e=>{ const a=num($('#pay').value); if(!(a>0)) return toast('Məbləği yazın');
+      if(await act(e.currentTarget,()=>q(sb.from('finance_entries').insert({kind:'gelir',category:'Təmir xidməti',amount:a,order_id:o.id,party:cust?cust.full_name:'',note:'Sifariş #'+o.id,entry_date:today()})),'Ödəniş qeydə alındı ✔')) render(); };
+    $('#stbtn').onclick=e=>{ const ns=$('#stsel').value; if(ns===o.status) return toast('Status eynidir'); const patch={status:ns}; if(ns==='legv') patch.cancel_reason=$('#streason').value.trim()||'Servis tərəfindən ləğv edildi'; upd(e.currentTarget,patch,'Status yeniləndi ✔'); };
+  }};
+};
+
+/* --- Anbar --- */
+VIEWS.parts = async () => {
+  const list = await q(sb.from('part_stats').select('*').order('name'));
+  const qq=(S.ui.pq||'').toLowerCase();
+  const shown = list.filter(p=>!qq||(p.name+' '+p.code).toLowerCase().includes(qq));
+  const val = list.reduce((a,p)=>a+p.quantity*p.buy_price,0), prof=list.reduce((a,p)=>a+(+p.profit),0), low=list.filter(p=>p.quantity<=2).length;
+  return {title:'Ehtiyat hissələri', html:`
+    <div class="tiles"><div class="tile"><div class="mut">Növ sayı</div><div class="v">${list.length}</div></div><div class="tile"><div class="mut">Anbar dəyəri</div><div class="v">${money(val)}</div></div>
+      <div class="tile"><div class="mut">Satışdan qazanc</div><div class="v">${money(prof)}</div></div><div class="tile"><div class="mut">Az qalan (≤2)</div><div class="v" style="color:${low?'var(--bad)':'inherit'}">${low}</div></div></div>
+    <button class="btn" id="addp">+ Yeni hissə</button>
+    <input id="pq" placeholder="🔎 Hissə axtar" value="${esc(S.ui.pq||'')}" style="margin:12px 0 10px">
+    <div class="card scroll" style="padding:6px 10px">${shown.length?`<table><tr><th>Hissə</th><th class="n">Alış</th><th class="n">Satış</th><th class="n">Qalıq</th><th class="n">Qazanc</th></tr>
+      ${shown.map(p=>`<tr class="tap" data-p="${p.id}"><td><b>${esc(p.name)}</b>${p.code?`<div class="mut sm">${esc(p.code)}</div>`:''}</td><td class="n">${money(p.buy_price)}</td><td class="n">${money(p.sell_price)}</td><td class="n" style="${p.quantity<=2?'color:var(--bad);font-weight:700':''}">${p.quantity}</td><td class="n">${money(p.profit)}</td></tr>`).join('')}</table>`:'<div class="empty">Hissə yoxdur</div>'}</div>`,
+  after(){
+    $('#addp').onclick=()=>go('partForm',{});
+    const i=$('#pq'); let t; i.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>{ S.ui.pq=i.value; const pos=i.selectionStart; render().then(()=>{ const n=$('#pq'); if(n){n.focus(); n.setSelectionRange(pos,pos);} }); },250); };
+    $$('[data-p]').forEach(r=>r.onclick=()=>go('partDetail',{id:+r.dataset.p}));
+  }};
+};
+VIEWS.partForm = async ({id}) => {
+  const p = id ? await q(sb.from('parts').select('*').eq('id',id).single()) : null;
+  return {title:p?'Hissəni düzəlt':'Yeni hissə', html:`<form class="card" id="pf">
+    <label class="mt0" for="nm">Hissənin adı *</label><input id="nm" value="${esc(p?p.name:'')}">
+    <label for="cd">Kod / artikul</label><input id="cd" value="${esc(p?p.code:'')}">
+    <div class="row"><div class="grow"><label for="bp">Alış qiyməti (₼) *</label><input id="bp" inputmode="decimal" value="${p?p.buy_price:''}"></div><div class="grow"><label for="spr">Satış qiyməti (₼) *</label><input id="spr" inputmode="decimal" value="${p?p.sell_price:''}"></div></div>
+    ${p?'':`<div class="row"><div class="grow"><label for="qt">Say *</label><input id="qt" type="number" min="1" value="1"></div><div class="grow"><label for="dt">Alış tarixi</label><input id="dt" type="date" value="${today()}"></div></div>
+    <label class="check"><input type="checkbox" id="ex" checked> Alışı xərc kimi maliyyəyə yaz</label>`}
+    <button class="btn" id="sv">${p?'Yadda saxla':'Anbara əlavə et'}</button></form>`,
+  after(){ $('#pf').onsubmit=async e=>{ e.preventDefault();
+    const name=$('#nm').value.trim(), bp=num($('#bp').value), sp=num($('#spr').value);
+    if(!name||bp===null||sp===null||bp<0||sp<0) return toast('Ad və qiymətləri yazın');
+    const ok = await act($('#sv'), async()=>{
+      if(p) await q(sb.from('parts').update({name,code:$('#cd').value.trim(),buy_price:bp,sell_price:sp}).eq('id',p.id));
+      else { const qty=parseInt($('#qt').value)||0; if(qty<1) throw new Error('Say ən azı 1 olmalıdır');
+        const np = await q(sb.from('parts').insert({name,code:$('#cd').value.trim(),buy_price:bp,sell_price:sp,quantity:0,purchased_at:$('#dt').value||today()}).select().single());
+        await q(sb.rpc('restock_part',{p_part:np.id,p_qty:qty,p_buy:bp,p_date:$('#dt').value||today(),p_as_expense:$('#ex').checked})); }
+    }, 'Yadda saxlanıldı ✔');
+    if(ok) back(); }; }};
+};
+VIEWS.partDetail = async ({id}) => {
+  const [p, sales] = await Promise.all([q(sb.from('part_stats').select('*').eq('id',id).single()), q(sb.from('part_sales').select('*').eq('part_id',id).order('sold_at',{ascending:false}))]);
+  return {title:p.name, html:`
+    <div class="tiles"><div class="tile"><div class="mut">Qalıq</div><div class="v">${p.quantity}</div></div><div class="tile"><div class="mut">Satılıb</div><div class="v">${p.sold_qty}</div></div>
+      <div class="tile"><div class="mut">Alış / Satış</div><div class="v" style="font-size:17px">${money(p.buy_price)} / ${money(p.sell_price)}</div></div><div class="tile hi"><div class="mut">Qazanc</div><div class="v">${money(p.profit)}</div></div></div>
+    <div class="mut sm">Son alış: ${fmtDate(p.purchased_at)}${p.last_sold_at?' · Son satış: '+fmtDate(p.last_sold_at):''}</div>
+    <h3>Sat</h3><div class="card">
+      <div class="row"><div class="grow"><label class="mt0" for="sq">Say</label><input id="sq" type="number" min="1" value="1"></div><div class="grow"><label class="mt0" for="su">Qiymət (₼)</label><input id="su" inputmode="decimal" value="${p.sell_price}"></div></div>
+      <div class="row"><div class="grow"><label for="sd">Tarix</label><input id="sd" type="date" value="${today()}"></div><div class="grow"><label for="so">Sifariş # (istəyə görə)</label><input id="so" inputmode="numeric" placeholder="—"></div></div>
+      <p class="mut sm">Sifarişsiz satış avtomatik gəlir kimi yazılır.</p><button class="btn" id="sell">Satışı qeyd et</button></div>
+    <h3>Anbara əlavə et</h3><div class="card">
+      <div class="row"><div class="grow"><label class="mt0" for="rq">Say</label><input id="rq" type="number" min="1" value="1"></div><div class="grow"><label class="mt0" for="rb">Alış qiyməti</label><input id="rb" inputmode="decimal" value="${p.buy_price}"></div></div>
+      <label for="rd">Alış tarixi</label><input id="rd" type="date" value="${today()}">
+      <label class="check"><input type="checkbox" id="rx" checked> Xərc kimi maliyyəyə yaz</label><button class="btn dark" id="rs">Əlavə et</button></div>
+    <button class="btn sec" id="ed">✏️ Ad və qiymətləri düzəlt</button>
+    <h3>Satış tarixçəsi</h3><div class="card scroll" style="padding:6px 10px">${sales.length?`<table><tr><th>Tarix</th><th class="n">Say</th><th class="n">Qiymət</th><th class="n">Qazanc</th><th>Sifariş</th></tr>${sales.map(s=>`<tr><td>${fmtDate(s.sold_at)}</td><td class="n">${s.qty}</td><td class="n">${money(s.unit_sell)}</td><td class="n">${money(s.qty*(s.unit_sell-s.unit_buy))}</td><td>${s.order_id?'#'+s.order_id:'—'}</td></tr>`).join('')}</table>`:'<div class="mut" style="padding:8px">Satış yoxdur</div>'}</div>`,
+  after(){
+    $('#sell').onclick=async e=>{ const qty=parseInt($('#sq').value)||0, u=num($('#su').value), oid=parseInt($('#so').value)||null;
+      if(qty<1||u===null) return toast('Say və qiyməti yazın'); if(qty>p.quantity) return toast('Anbarda yalnız '+p.quantity+' ədəd var');
+      if(await act(e.currentTarget,()=>q(sb.from('part_sales').insert({part_id:id,qty,unit_sell:u,sold_at:$('#sd').value||today(),order_id:oid})),'Satış qeydə alındı, qalıq azaldı ✔')) render(); };
+    $('#rs').onclick=async e=>{ const qty=parseInt($('#rq').value)||0, b=num($('#rb').value); if(qty<1||b===null) return toast('Say və qiyməti yazın');
+      if(await act(e.currentTarget,()=>q(sb.rpc('restock_part',{p_part:id,p_qty:qty,p_buy:b,p_date:$('#rd').value||today(),p_as_expense:$('#rx').checked})),'Anbara əlavə olundu ✔')) render(); };
+    $('#ed').onclick=()=>go('partForm',{id});
+  }};
+};
+
+/* --- Maliyyə (yalnız admin) --- */
+function rangeOf(k){
+  const d=new Date(), y=d.getFullYear(), m=d.getMonth();
+  if(k==='bugun') return [today(),today()];
+  if(k==='ay') return [iso(new Date(y,m,1)), today()];
+  if(k==='kecen') return [iso(new Date(y,m-1,1)), iso(new Date(y,m,0))];
+  if(k==='il') return [iso(new Date(y,0,1)), today()];
+  if(k==='custom') return [S.ui.rf||iso(new Date(y,m,1)), S.ui.rt||today()];
+  return ['2000-01-01','2100-01-01'];
+}
+VIEWS.finance = async () => {
+  if(!isAdmin()) return {title:'Maliyyə', html:'<div class="err">Yalnız administrator üçün</div>'};
+  const seg=S.ui.fseg||'icmal', rk=S.ui.rk||'ay', [from,to]=rangeOf(rk);
+  const [fin, sales, orders, bals, debts, profs] = await Promise.all([
+    q(sb.from('finance_entries').select('*').gte('entry_date',from).lte('entry_date',to).order('entry_date',{ascending:false}).order('id',{ascending:false})),
+    q(sb.from('part_sales').select('*').gte('sold_at',from).lte('sold_at',to)),
+    q(sb.from('orders').select('id,status,created_at,total_price,customer_id').gte('created_at',from+'T00:00:00').lte('created_at',to+'T23:59:59')),
+    q(sb.from('order_balances').select('*').in('status',['tesdiqlendi','temirde','hazir','tehvil'])),
+    q(sb.from('service_debts').select('*').order('id',{ascending:false})),
+    q(sb.from('profiles').select('id,full_name,phone'))]);
+  const inc=fin.filter(f=>f.kind==='gelir').reduce((a,f)=>a+(+f.amount),0), exp=fin.filter(f=>f.kind==='xerc').reduce((a,f)=>a+(+f.amount),0);
+  const catSum=(k,c)=>fin.filter(f=>f.kind===k&&f.category===c).reduce((a,f)=>a+(+f.amount),0);
+  const partProfit=sales.reduce((a,s)=>a+s.qty*(s.unit_sell-s.unit_buy),0);
+  const custDebts=bals.map(b=>({...b,debt:(+b.total_price)-(+b.paid)})).filter(b=>b.debt>0.009);
+  const custDebt=custDebts.reduce((a,b)=>a+b.debt,0), svcDebt=debts.reduce((a,d)=>a+Math.max(0,d.amount-d.paid_amount),0);
+  const P=id=>profs.find(p=>p.id===id)||{full_name:'?'};
+  const ranges=[['bugun','Bu gün'],['ay','Bu ay'],['kecen','Keçən ay'],['il','Bu il'],['hamisi','Hamısı'],['custom','Tarix aralığı']];
+  const head = `<div class="seg">${[['icmal','İcmal'],['emeliyyat','Əməliyyatlar'],['borc','Borclar'],['hesabat','Hesabat']].map(([k,l])=>`<button data-seg="${k}" class="${seg===k?'on':''}">${l}</button>`).join('')}</div>
+    ${seg!=='borc'?`<div class="chips">${ranges.map(([k,l])=>`<button class="chip ${rk===k?'on':''}" data-rk="${k}">${l}</button>`).join('')}</div>
+    ${rk==='custom'?`<div class="row" style="margin-bottom:10px"><input type="date" id="rf" value="${from}"><input type="date" id="rt" value="${to}"><button class="btn dark inl" id="rgo">Göstər</button></div>`:''}`:''}`;
+  let body='';
+  if(seg==='icmal'){
+    const byMonth = (Date.parse(to)-Date.parse(from))/864e5 > 62;
+    const key = d => byMonth ? d.slice(0,7) : d;
+    const bucket={}; fin.forEach(f=>{ const k=key(f.entry_date); bucket[k]=bucket[k]||{g:0,x:0}; bucket[k][f.kind==='gelir'?'g':'x']+=(+f.amount); });
+    const keys=Object.keys(bucket).sort().slice(-31); const mx=Math.max(1,...keys.map(k=>Math.max(bucket[k].g,bucket[k].x)));
+    body=`<div class="tiles">
+      <div class="tile"><div class="mut">Gəlir</div><div class="v" style="color:var(--ok)">${money(inc)}</div></div>
+      <div class="tile"><div class="mut">Xərc</div><div class="v" style="color:var(--acc)">${money(exp)}</div></div>
+      <div class="tile hi"><div class="mut">Xalis mənfəət</div><div class="v">${money(inc-exp)}</div></div>
+      <div class="tile"><div class="mut">Ümumi dövriyyə</div><div class="v">${money(inc+exp)}</div></div></div>
+      <div class="card"><div class="b">Gəlir və xərc ${byMonth?'(aylıq)':'(günlük)'}</div>
+        ${keys.length?`<div class="bars">${keys.map(k=>`<div class="c" title="${k}: +${money(bucket[k].g)} / ${neg(bucket[k].x)}"><div class="g" style="height:${bucket[k].g/mx*100}%"></div><div class="x" style="height:${bucket[k].x/mx*100}%"></div></div>`).join('')}</div>
+        <div class="blabels">${keys.map((k,i)=>`<span>${keys.length>12&&i%Math.ceil(keys.length/8)?'':(byMonth?k.slice(5)+'.'+k.slice(2,4):k.slice(8))}</span>`).join('')}</div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>Gəlir</span><span><i style="background:var(--acc)"></i>Xərc</span></div>`:'<div class="mut">Bu dövrdə əməliyyat yoxdur</div>'}</div>
+      <div class="card"><table>
+        <tr><td>Təmir xidməti gəliri</td><td class="n">${money(catSum('gelir','Təmir xidməti'))}</td></tr>
+        <tr><td>Ehtiyat hissəsi satışı (sifarişsiz)</td><td class="n">${money(catSum('gelir','Ehtiyat hissəsi satışı'))}</td></tr>
+        <tr><td>Ehtiyat hissəsi alışları</td><td class="n">${neg(catSum('xerc','Ehtiyat hissəsi alışı'))}</td></tr>
+        <tr><td>Usta və işçi ödənişləri</td><td class="n">${neg(catSum('xerc','İşçi ödənişi')+catSum('xerc','Usta ödənişi'))}</td></tr>
+        <tr><td>Hissə satışından qazanc (satış − maya)</td><td class="n">${money(partProfit)}</td></tr>
+        <tr><td>Sifariş sayı</td><td class="n">${orders.length}</td></tr>
+        <tr><td><b>Müştəri borcları (hazırda)</b></td><td class="n" style="color:var(--bad)">${money(custDebt)}</td></tr>
+        <tr><td><b>Servisin borcları (hazırda)</b></td><td class="n" style="color:var(--bad)">${money(svcDebt)}</td></tr></table></div>
+      <p class="mut sm">Xalis mənfəət = seçilmiş dövrdə bütün gəlirlər − bütün xərclər (hissə alışları, işçi ödənişləri və s. daxil).</p>`;
+  }
+  if(seg==='emeliyyat'){
+    const kind=S.ui.fk||'gelir';
+    body=`<div class="card"><div class="seg mb0" style="margin-bottom:6px"><button data-fk="gelir" class="${kind==='gelir'?'on':''}">+ Gəlir</button><button data-fk="xerc" class="${kind==='xerc'?'on':''}">− Xərc</button></div>
+      <div class="row"><div class="grow"><label for="fc">Kateqoriya</label><select id="fc">${(kind==='gelir'?INCOME_CATS:EXPENSE_CATS).map(c=>`<option>${c}</option>`).join('')}</select></div>
+      <div class="grow"><label for="fa">Məbləğ (₼)</label><input id="fa" inputmode="decimal"></div></div>
+      <div class="row"><div class="grow"><label for="fd">Tarix</label><input id="fd" type="date" value="${today()}"></div><div class="grow"><label for="fp">${kind==='gelir'?'Kimdən':'Kimə'}</label><input id="fp" placeholder="ad"></div></div>
+      <label for="fnote">Qeyd</label><input id="fnote"><button class="btn ${kind==='gelir'?'ok':''}" id="fadd">Əlavə et</button></div>
+      <div class="card scroll" style="padding:6px 10px">${fin.length?`<table><tr><th>Tarix</th><th>Kateqoriya</th><th class="n">Məbləğ</th><th></th></tr>${fin.map(f=>`<tr><td>${fmtDate(f.entry_date)}</td><td>${esc(f.category)}<div class="mut sm">${esc([f.party,f.note].filter(Boolean).join(' · '))}</div></td><td class="n" style="color:${f.kind==='gelir'?'var(--ok)':'var(--acc)'}">${f.kind==='gelir'?'+':'−'}${money(f.amount)}</td><td>${f.part_sale_id?'':`<button class="btn bad inl" style="padding:4px 9px;min-height:30px" data-del="${f.id}" aria-label="Sil">×</button>`}</td></tr>`).join('')}</table>`:'<div class="mut" style="padding:8px">Bu dövrdə əməliyyat yoxdur</div>'}</div>`;
+  }
+  if(seg==='borc'){
+    body=`<h3 class="mt0">Müştəri borcları · ${money(custDebt)}</h3>
+      <div class="card scroll" style="padding:6px 10px">${custDebts.length?`<table><tr><th>Sifariş</th><th>Müştəri</th><th class="n">Cəmi</th><th class="n">Borc</th></tr>${custDebts.map(b=>`<tr class="tap" data-o="${b.order_id}"><td>#${b.order_id}</td><td>${esc(P(b.customer_id).full_name)}</td><td class="n">${money(b.total_price)}</td><td class="n" style="color:var(--bad);font-weight:700">${money(b.debt)}</td></tr>`).join('')}</table>`:'<div class="mut" style="padding:8px">Müştəri borcu yoxdur</div>'}</div>
+      <h3>Servisin borcları · ${money(svcDebt)}</h3>
+      <div class="card"><div class="row"><div class="grow"><label class="mt0" for="dc">Kimə</label><input id="dc" placeholder="Təchizatçı, şəxs"></div><div class="grow"><label class="mt0" for="da">Məbləğ (₼)</label><input id="da" inputmode="decimal"></div></div>
+        <div class="row"><div class="grow"><label for="dd">Son tarix</label><input id="dd" type="date"></div><div class="grow"><label for="dn">Qeyd</label><input id="dn"></div></div><button class="btn dark" id="dadd">Borc əlavə et</button></div>
+      ${debts.map(d=>{ const rest=d.amount-d.paid_amount; return `<div class="card"><div class="row wrap"><div class="grow"><b>${esc(d.creditor)}</b><div class="mut sm">${money(d.amount)} · ödənib ${money(d.paid_amount)}${d.due_date?' · son tarix '+fmtDate(d.due_date):''}${d.note?' · '+esc(d.note):''}</div></div>
+        <div class="price" style="color:${rest>0?'var(--bad)':'var(--ok)'}">${rest>0?money(rest):'Bağlanıb'}</div></div>
+        ${rest>0?`<div class="row" style="gap:8px;margin-top:8px"><input inputmode="decimal" id="dp${d.id}" value="${rest}"><button class="btn ok inl" data-dpay="${d.id}">Ödə</button></div>`:''}</div>`; }).join('')}`;
+  }
+  if(seg==='hesabat'){
+    const per=S.ui.per||'gun';
+    const keyf = per==='gun' ? (d=>d) : per==='ay' ? (d=>d.slice(0,7)) : (()=> 'Ümumi');
+    const R={}; const row=k=>R[k]=R[k]||{n:0,g:0,x:0,pp:0};
+    orders.forEach(o=>row(keyf(iso(o.created_at))).n++);
+    fin.forEach(f=>{ row(keyf(f.entry_date))[f.kind==='gelir'?'g':'x']+=(+f.amount); });
+    sales.forEach(s=>{ row(keyf(s.sold_at)).pp+=s.qty*(s.unit_sell-s.unit_buy); });
+    const ks=Object.keys(R).sort().reverse(); const T=ks.reduce((a,k)=>({n:a.n+R[k].n,g:a.g+R[k].g,x:a.x+R[k].x,pp:a.pp+R[k].pp}),{n:0,g:0,x:0,pp:0});
+    body=`<div class="seg"><button data-per="gun" class="${per==='gun'?'on':''}">Gündəlik</button><button data-per="ay" class="${per==='ay'?'on':''}">Aylıq</button><button data-per="umumi" class="${per==='umumi'?'on':''}">Ümumi</button></div>
+      <div class="card scroll" style="padding:6px 10px"><table><tr><th>Dövr</th><th class="n">Sifariş</th><th class="n">Gəlir</th><th class="n">Xərc</th><th class="n">Hissə qazancı</th><th class="n">Mənfəət</th></tr>
+      ${ks.map(k=>`<tr><td>${per==='gun'?fmtDate(k):esc(k)}</td><td class="n">${R[k].n}</td><td class="n">${money(R[k].g)}</td><td class="n">${money(R[k].x)}</td><td class="n">${money(R[k].pp)}</td><td class="n"><b>${money(R[k].g-R[k].x)}</b></td></tr>`).join('')}
+      ${per!=='umumi'&&ks.length>1?`<tr><td><b>Cəmi</b></td><td class="n"><b>${T.n}</b></td><td class="n"><b>${money(T.g)}</b></td><td class="n"><b>${money(T.x)}</b></td><td class="n"><b>${money(T.pp)}</b></td><td class="n"><b>${money(T.g-T.x)}</b></td></tr>`:''}
+      </table>${ks.length?'':'<div class="mut" style="padding:8px">Məlumat yoxdur</div>'}</div>
+      <p class="mut sm">Dövr: ${fmtDate(from)} — ${fmtDate(to)}</p>`;
+  }
+  return {title:'Maliyyə', html: head+body, after(){
+    $$('[data-seg]').forEach(b=>b.onclick=()=>{ S.ui.fseg=b.dataset.seg; render(); });
+    $$('[data-rk]').forEach(b=>b.onclick=()=>{ S.ui.rk=b.dataset.rk; render(); });
+    if($('#rgo')) $('#rgo').onclick=()=>{ S.ui.rf=$('#rf').value; S.ui.rt=$('#rt').value; if(S.ui.rf>S.ui.rt) return toast('Başlanğıc tarixi sondan əvvəl olmalıdır'); render(); };
+    $$('[data-fk]').forEach(b=>b.onclick=()=>{ S.ui.fk=b.dataset.fk; render(); });
+    $$('[data-per]').forEach(b=>b.onclick=()=>{ S.ui.per=b.dataset.per; render(); });
+    $$('[data-o]').forEach(r=>r.onclick=()=>go('orderS',{id:+r.dataset.o}));
+    if($('#fadd')) $('#fadd').onclick=async e=>{ const a=num($('#fa').value); if(!(a>0)) return toast('Məbləği yazın');
+      if(await act(e.currentTarget,()=>q(sb.from('finance_entries').insert({kind:S.ui.fk||'gelir',category:$('#fc').value,amount:a,entry_date:$('#fd').value||today(),party:$('#fp').value.trim(),note:$('#fnote').value.trim()})),'Əlavə olundu ✔')) render(); };
+    $$('[data-del]').forEach(b=>b.onclick=async()=>{ if(!b.dataset.sure){ b.dataset.sure=1; b.textContent='Sil?'; return; } if(await act(b,()=>q(sb.from('finance_entries').delete().eq('id',+b.dataset.del)),'Silindi')) render(); });
+    if($('#dadd')) $('#dadd').onclick=async e=>{ const c=$('#dc').value.trim(), a=num($('#da').value); if(!c||!(a>0)) return toast('Kimə və məbləği yazın');
+      if(await act(e.currentTarget,()=>q(sb.from('service_debts').insert({creditor:c,amount:a,due_date:$('#dd').value||null,note:$('#dn').value.trim()})),'Borc əlavə olundu')) render(); };
+    $$('[data-dpay]').forEach(b=>b.onclick=async()=>{ const d=debts.find(x=>x.id===+b.dataset.dpay), a=num($('#dp'+d.id).value); if(!(a>0)) return toast('Məbləği yazın');
+      if(await act(b, async()=>{ await q(sb.from('service_debts').update({paid_amount:Math.min(+d.amount,(+d.paid_amount)+a)}).eq('id',d.id));
+        await q(sb.from('finance_entries').insert({kind:'xerc',category:'Borc ödənişi',amount:a,party:d.creditor,note:'Borc ödənişi',entry_date:today()})); },'Ödəniş qeydə alındı ✔')) render(); });
+  }};
+};
+
+/* --- Menyu (usta/admin) --- */
+VIEWS.menu = async () => ({title:'Menyu', html:`
+  <div class="card"><div class="name">${esc(S.profile.full_name)}</div><div class="mut">${esc(prettyPhone(S.profile.phone))} · ${S.profile.role==='admin'?'Administrator':'Usta'}</div></div>
+  ${isAdmin()?`<button class="btn dark" id="users">👥 İstifadəçilər və rollar</button>`:''}
+  <button class="btn sec" id="prof">✏️ Profil</button>
+  ${'Notification' in window && Notification.permission==='default'?`<button class="btn sec" id="np">🔔 Telefon bildirişlərinə icazə ver</button>`:''}
+  <button class="btn bad" id="out">Çıxış</button>`,
+  after(){ if($('#users')) $('#users').onclick=()=>go('users',{}); $('#prof').onclick=()=>go('staffProfile',{}); profileAfter(); }});
+VIEWS.staffProfile = async () => ({title:'Profil', html:`<form class="card" id="pf"><label for="fn" class="mt0">Ad və soyad</label><input id="fn" value="${esc(S.profile.full_name)}"><button class="btn dark" id="sv">Yadda saxla</button></form><button class="btn bad" id="out" hidden></button>`, after: profileAfter});
+VIEWS.users = async () => {
+  if(!isAdmin()) return {title:'İstifadəçilər', html:'<div class="err">Yalnız administrator</div>'};
+  const list = await q(sb.from('profiles').select('*').order('created_at',{ascending:false}));
+  const qq=(S.ui.uq||'').toLowerCase(); const shown=list.filter(u=>!qq||(u.full_name+' '+u.phone).toLowerCase().includes(qq));
+  const R={customer:'Müştəri',mechanic:'Usta',admin:'Administrator'};
+  return {title:'İstifadəçilər', html:`<p class="mut">Usta əvvəlcə adi qeydiyyatdan keçir, sonra burada ona "Usta" rolu verilir.</p>
+    <input id="uq" placeholder="🔎 Ad və ya telefon" value="${esc(S.ui.uq||'')}" style="margin-bottom:10px">
+    ${shown.map(u=>`<div class="card"><div class="row wrap"><div class="grow"><b>${esc(u.full_name)}</b><div class="mut sm">${esc(prettyPhone(u.phone))} · ${fmtDate(u.created_at)}</div></div>
+      ${u.id===S.user.id?`<span class="st st-hazir">${R[u.role]}</span>`:`<select data-u="${u.id}" style="width:auto">${Object.entries(R).map(([k,l])=>`<option value="${k}" ${u.role===k?'selected':''}>${l}</option>`).join('')}</select>`}</div></div>`).join('')}`,
+  after(){
+    const i=$('#uq'); let t; i.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>{ S.ui.uq=i.value; const pos=i.selectionStart; render().then(()=>{ const n=$('#uq'); if(n){n.focus(); n.setSelectionRange(pos,pos);} }); },250); };
+    $$('[data-u]').forEach(s=>s.onchange=async()=>{ try{ await q(sb.from('profiles').update({role:s.value}).eq('id',s.dataset.u)); toast('Rol dəyişdi ✔'); }catch(e){ toast(errMsg(e),4000); render(); } });
+  }};
+};
+
+/* ===================== BAŞLANĞIC ===================== */
+(async () => {
+  if(!sb){ render(); return; }
+  try{
+    const {data} = await sb.auth.getSession();
+    if(data && data.session) await onSignedIn(data.session.user); else render();
+  }catch(e){ console.error(e); render(); }
+  sb.auth.onAuthStateChange((ev, session) => { if(ev==='SIGNED_OUT'){ S.user=null; S.profile=null; S.stack=[]; drawNav(); render(); } });
+})();
+try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+}
+</script>
+</body>
+</html>
