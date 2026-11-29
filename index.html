@@ -102,6 +102,8 @@ const SUPABASE_URL = 'https://jnvonbotkfdxehibgmzb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_G7fDXF6iwzo3eTnka5EIqw_FRDCSOkg';
 const EMAIL_DOMAIN = 'tel.neotuning-garage.app'; // telefon nömrəsi ilə giriş üçün daxili ünvan
 const BUCKET = 'order-media';
+const MAX_FILE = 15*1024*1024; // 15 MB
+const KEEP_DAYS = 30;        // təhvildən sonra fayllar neçə gün saxlanılır
 
 const SERVICES = [
   ['cilingar','Avto çilingər','🔧'],['rulavoy','Rulavoy təmiri','🛞'],['muherrik','Mühərrik təmiri','⚙️'],
@@ -299,9 +301,9 @@ async function loadMedia(orderId){
   const signed = await q(sb.storage.from(BUCKET).createSignedUrls(media.map(m=>m.path), 3600));
   return media.map(m=>({...m, url:(signed.find(s=>s.path===m.path)||{}).signedUrl}));
 }
-const mediaHtml = list => list.length ? `<div class="media">${list.map(m=> m.kind==='video'
+const mediaHtml = (list, st) => list.length ? `<div class="media">${list.map(m=> m.kind==='video'
   ? `<video src="${esc(m.url)}" controls preload="metadata" playsinline></video>`
-  : `<a href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.url)}" alt="Nasazlıq şəkli" loading="lazy"></a>`).join('')}</div>` : '<div class="mut">Şəkil/video əlavə edilməyib</div>';
+  : `<a href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.url)}" alt="Nasazlıq şəkli" loading="lazy"></a>`).join('')}</div>` : (['tehvil','legv'].includes(st) ? '<div class="mut">Fayl yoxdur (təhvildən '+KEEP_DAYS+' gün sonra avtomatik silinir)</div>' : '<div class="mut">Şəkil/video əlavə edilməyib</div>');
 const timelineHtml = ev => `<div class="tl">${ev.map(e=>`<div><b>${esc(stLabel(e.status))}</b><div class="mut sm">${fmtDT(e.created_at)}${e.note?' · '+esc(e.note):''}</div></div>`).join('')}</div>`;
 
 VIEWS.orderC = async ({id}) => {
@@ -326,7 +328,7 @@ VIEWS.orderC = async ({id}) => {
       <dt>Avtomobil</dt><dd>${car?esc(car.brand+' '+car.model+(car.year?' ('+car.year+')':'')):'—'}</dd>
       <dt>Nişan</dt><dd>${car?esc(car.plate):'—'}</dd>
       <dt>Nasazlıq</dt><dd style="font-weight:400">${esc(o.description)||'—'}</dd></dl></div>
-    <h3>Şəkil və videolar</h3><div class="card">${mediaHtml(media)}</div>
+    <h3>Şəkil və videolar</h3><div class="card">${mediaHtml(media,o.status)}</div>
     <h3>Status tarixçəsi</h3><div class="card">${timelineHtml(events)}</div>
     ${['yeni','baxis','qiymet'].includes(o.status)?`<button class="btn bad" id="cancel">Sifarişi ləğv et</button>`:''}`,
   after(){
@@ -380,7 +382,7 @@ VIEWS.new = async () => {
     <label>Şəkil və video (istəyə görə)</label>
     <input type="file" id="fl" accept="image/*,video/*" multiple>
     <div class="filelist" id="fls"></div>
-    <p class="mut sm">Video maksimum 50 MB. Qiyməti usta baxdıqdan sonra təyin edəcək.</p>
+    <p class="mut sm">Ən çox 1 video — 15 MB-a qədər (10–15 saniyə). Qiyməti usta baxdıqdan sonra təyin edəcək. Şəkil və videolar sifariş təhvil veriləndən 30 gün sonra avtomatik silinir.</p>
     <div class="row" style="gap:8px"><button class="btn sec" id="prev">← Geri</button><button class="btn" id="send">Sifarişi göndər</button></div>
     <div id="prog" class="mut sm"></div>`,
   after(){
@@ -388,7 +390,10 @@ VIEWS.new = async () => {
       $$('[data-rm]').forEach(b=>b.onclick=()=>{ W.files.splice(+b.dataset.rm,1); drawFiles(); }); };
     drawFiles();
     $('#ds').oninput=e=>W.desc=e.target.value;
-    $('#fl').onchange=e=>{ for(const f of e.target.files){ if(f.size>50*1024*1024){ toast(f.name+' 50 MB-dan böyükdür'); continue; } if(W.files.length>=10){ toast('Ən çox 10 fayl'); break; } f._u=URL.createObjectURL(f); W.files.push(f); } e.target.value=''; drawFiles(); };
+    $('#fl').onchange=e=>{ for(const f of e.target.files){ const isV=f.type.startsWith('video');
+      if(isV && W.files.some(x=>x.type.startsWith('video'))){ toast('Bir sifarişə yalnız 1 video əlavə etmək olar',3500); continue; }
+      if(f.size>MAX_FILE){ toast(isV?'Video 15 MB-dan böyükdür — 10–15 saniyəlik qısa video çəkin':f.name+' 15 MB-dan böyükdür',4000); continue; }
+      if(W.files.length>=10){ toast('Ən çox 10 fayl'); break; } f._u=URL.createObjectURL(f); W.files.push(f); } e.target.value=''; drawFiles(); };
     $('#prev').onclick=()=>{ W.step=2; render(); };
     $('#send').onclick=async e=>{
       W.desc=$('#ds').value.trim();
@@ -456,7 +461,23 @@ VIEWS.notifs = async () => {
 };
 
 /* ===================== USTA / ADMİN ===================== */
+// Təhvil verilmiş / ləğv edilmiş sifarişlərin köhnə şəkil və videolarını silir (yer dolmasın)
+let cleaned=false;
+async function cleanupOldMedia(){
+  if(cleaned||!isStaff()) return; cleaned=true;
+  try{
+    const cutoff=new Date(Date.now()-KEEP_DAYS*864e5).toISOString();
+    const old=await q(sb.from('orders').select('id').in('status',['tehvil','legv']).lt('updated_at',cutoff).limit(300));
+    if(!old.length) return;
+    const media=await q(sb.from('order_media').select('id,path').in('order_id',old.map(o=>o.id)));
+    for(let i=0;i<media.length;i+=100){ const part=media.slice(i,i+100);
+      await q(sb.storage.from(BUCKET).remove(part.map(m=>m.path)));
+      await q(sb.from('order_media').delete().in('id',part.map(m=>m.id))); }
+    if(media.length) console.log('Köhnə fayllar silindi:',media.length);
+  }catch(e){ console.error('cleanup',e); }
+}
 VIEWS.s_orders = async () => {
+  cleanupOldMedia();
   const f = S.ui.of || 'aktiv'; const qtxt=(S.ui.oq||'').toLowerCase().trim();
   const [orders, profiles, cars] = await Promise.all([
     q(sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500)),
@@ -510,7 +531,7 @@ VIEWS.orderS = async ({id}) => {
     <div class="card"><dl class="kv mb0 mt0">
       <dt>Avtomobil</dt><dd>${car?esc(car.brand+' '+car.model):'—'}</dd><dt>İl</dt><dd>${car&&car.year?car.year:'—'}</dd>
       <dt>Nişan</dt><dd>${car?esc(car.plate):'—'}</dd><dt>Nasazlıq</dt><dd style="font-weight:400">${esc(o.description)||'—'}</dd></dl></div>
-    <h3>Şəkil və videolar</h3><div class="card">${mediaHtml(media)}</div>
+    <h3>Şəkil və videolar</h3><div class="card">${mediaHtml(media,o.status)}</div>
 
     <h3>Qiymət</h3>
     <div class="card">
